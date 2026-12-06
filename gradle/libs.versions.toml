@@ -1,5 +1,5 @@
 [versions]
-kilua-rpc = "0.0.47-RC"
+kilua-rpc = "0.0.47"
 kotlin = "2.5.0"
 dokka = "2.3.0"
 nmcp = "1.6.2"
