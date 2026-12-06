@@ -1,6 +1,6 @@
 # AGENTS Notes
 
-- Use `./gradlew` (wrapper is Gradle 9.8.1).
+- Use `./gradlew` (wrapper is Gradle 9.9.3).
 - This repo is a Gradle multi-project: `modules/` (published runtime libs), `plugins/` (Gradle plugin + KSP processor), `examples/` (integration/demo apps).
 - Most modules/examples build with `jvmToolchain(25)`; plugin/KSP projects target JVM 21.
 

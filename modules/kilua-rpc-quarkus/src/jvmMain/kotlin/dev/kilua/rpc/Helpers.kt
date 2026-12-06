@@ -25,7 +25,6 @@
 package dev.kilua.rpc
 
 import io.quarkus.vertx.http.runtime.CurrentVertxRequest
-import io.vertx.core.AsyncResult
 import io.vertx.core.Future
 import io.vertx.core.Handler
 import io.vertx.core.MultiMap
@@ -41,8 +40,8 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.inject.Alternative
 import jakarta.enterprise.inject.Produces
 import java.security.cert.Certificate
+import java.time.Duration
 import javax.net.ssl.SSLSession
-import javax.security.cert.X509Certificate
 
 /**
  * Holds the current request RoutingContext available while an RPC service bean is being resolved.
@@ -127,16 +126,15 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
+    override fun shutdownHandler(handler: Handler<Void?>?): WebSocket? {
+        throw IllegalStateException("Empty implementation")
+    }
+
     override fun frameHandler(handler: Handler<WebSocketFrame?>?): ServerWebSocket? {
         throw IllegalStateException("Empty implementation")
     }
 
     override fun scheme(): String? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun host(): String? {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -154,31 +152,6 @@ public class DummyServerWebSocket : ServerWebSocket {
 
     @Deprecated("Deprecated in Java")
     override fun query(): String? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun accept() {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun reject() {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun reject(statusCode: Int) {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun setHandshake(handshake: Future<Int>?, handler: Handler<AsyncResult<Int>?>?) {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun setHandshake(handshake: Future<Int>?): Future<Int>? {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -226,15 +199,7 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun writeFrame(frame: WebSocketFrame?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
-        throw IllegalStateException("Empty implementation")
-    }
-
     override fun writeFinalTextFrame(text: String?): Future<Void?>? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    override fun writeFinalTextFrame(text: String?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -242,15 +207,7 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun writeFinalBinaryFrame(data: Buffer?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
-        throw IllegalStateException("Empty implementation")
-    }
-
     override fun writeBinaryMessage(data: Buffer?): Future<Void?>? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    override fun writeBinaryMessage(data: Buffer?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -258,15 +215,7 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun writeTextMessage(text: String?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
-        throw IllegalStateException("Empty implementation")
-    }
-
     override fun writePing(data: Buffer?): Future<Void?>? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    override fun writePing(data: Buffer?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -274,15 +223,7 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun writePong(data: Buffer?, handler: Handler<AsyncResult<Void>?>?): ServerWebSocket? {
-        throw IllegalStateException("Empty implementation")
-    }
-
     override fun end(): Future<Void?>? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    override fun end(handler: Handler<AsyncResult<Void>?>?) {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -290,15 +231,7 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun write(data: Buffer?, handler: Handler<AsyncResult<Void>?>?) {
-        throw IllegalStateException("Empty implementation")
-    }
-
     override fun close(): Future<Void?>? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    override fun close(handler: Handler<AsyncResult<Void>?>?) {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -306,19 +239,15 @@ public class DummyServerWebSocket : ServerWebSocket {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun close(statusCode: Short, handler: Handler<AsyncResult<Void>?>?) {
-        throw IllegalStateException("Empty implementation")
-    }
-
     override fun close(statusCode: Short, reason: String?): Future<Void?>? {
         throw IllegalStateException("Empty implementation")
     }
 
-    override fun close(
+    override fun shutdown(
+        timeout: Duration?,
         statusCode: Short,
-        reason: String?,
-        handler: Handler<AsyncResult<Void>?>?
-    ) {
+        reason: String?
+    ): Future<Void?>? {
         throw IllegalStateException("Empty implementation")
     }
 
@@ -339,12 +268,6 @@ public class DummyServerWebSocket : ServerWebSocket {
     }
 
     override fun peerCertificates(): List<Certificate?>? {
-        throw IllegalStateException("Empty implementation")
-    }
-
-    @Suppress("DEPRECATION")
-    @Deprecated("Deprecated in Java")
-    override fun peerCertificateChain(): Array<X509Certificate>? {
         throw IllegalStateException("Empty implementation")
     }
 

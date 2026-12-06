@@ -29,8 +29,9 @@ fun KotlinMultiplatformExtension.compilerOptions(withWasmMetadata: Boolean = fal
                     }
                     if (!freeCompilerArgs.get()
                             .contains("-Xwarning-level=SERIALIZABLE_WITH_ON_TYPE_HAS_NO_EFFECT:disabled")
-                    )
+                    ) {
                         freeCompilerArgs.add("-Xwarning-level=SERIALIZABLE_WITH_ON_TYPE_HAS_NO_EFFECT:disabled")
+                    }
                 }
             }
         }

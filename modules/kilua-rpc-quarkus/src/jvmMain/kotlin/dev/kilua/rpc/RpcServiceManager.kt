@@ -230,7 +230,7 @@ public actual open class RpcServiceManager<out T : Any> actual constructor(
         val serializer by lazy { serializerFactory() }
         return { ctx ->
             val response = ctx.response()
-            response.setChunked(true)
+            response.isChunked = true
             response.putHeader("Content-Type", "text/event-stream")
             response.putHeader("Cache-Control", "no-cache")
             response.putHeader("Connection", "keep-alive")

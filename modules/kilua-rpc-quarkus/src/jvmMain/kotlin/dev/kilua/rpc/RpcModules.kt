@@ -83,17 +83,17 @@ public open class RpcModules {
 
     private fun handleHttpRequest(method: io.vertx.core.http.HttpMethod, ctx: RoutingContext) {
         val rpcMethod = when (method) {
-            io.vertx.core.http.HttpMethod.GET -> dev.kilua.rpc.HttpMethod.GET
-            io.vertx.core.http.HttpMethod.POST -> dev.kilua.rpc.HttpMethod.POST
-            io.vertx.core.http.HttpMethod.PUT -> dev.kilua.rpc.HttpMethod.PUT
-            io.vertx.core.http.HttpMethod.DELETE -> dev.kilua.rpc.HttpMethod.DELETE
-            io.vertx.core.http.HttpMethod.OPTIONS -> dev.kilua.rpc.HttpMethod.OPTIONS
+            io.vertx.core.http.HttpMethod.GET -> HttpMethod.GET
+            io.vertx.core.http.HttpMethod.POST -> HttpMethod.POST
+            io.vertx.core.http.HttpMethod.PUT -> HttpMethod.PUT
+            io.vertx.core.http.HttpMethod.DELETE -> HttpMethod.DELETE
+            io.vertx.core.http.HttpMethod.OPTIONS -> HttpMethod.OPTIONS
             else -> return notFound(ctx)
         }
 
-        val handler = rpcManagers.services.asSequence().mapNotNull {
+        val handler = rpcManagers.services.firstNotNullOfOrNull {
             it.routeMapRegistry.findHandler(rpcMethod, ctx.normalizedPath())
-        }.firstOrNull()
+        }
 
         if (handler != null) {
             handler(ctx)
@@ -113,9 +113,9 @@ public open class RpcModules {
     }
 
     private fun handleWebSocket(ctx: RoutingContext, ws: ServerWebSocket) {
-        val handler = rpcManagers.services.asSequence().mapNotNull {
+        val handler = rpcManagers.services.firstNotNullOfOrNull {
             it.webSocketRequests[ctx.normalizedPath()]
-        }.firstOrNull()
+        }
 
         if (handler != null) {
             handler(ctx, ctx.vertx(), ws)
@@ -131,9 +131,9 @@ public open class RpcModules {
     }
 
     private fun handleSse(ctx: RoutingContext) {
-        val handler = rpcManagers.services.asSequence().mapNotNull {
+        val handler = rpcManagers.services.firstNotNullOfOrNull {
             it.sseRequests[ctx.normalizedPath()]
-        }.firstOrNull()
+        }
 
         if (handler != null) {
             handler(ctx)

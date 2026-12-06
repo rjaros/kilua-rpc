@@ -29,7 +29,7 @@ public fun HttpSecurity.serviceRoute(
     handler: HttpSecurity.HttpPermission.() -> Unit
 ) {
     service.forEach {
-        it.routeMapRegistry.asSequence().forEach { (method, path, _) ->
+        it.routeMapRegistry.asSequence().forEach { [method, path, _] ->
             this.path(path).methods(method.name).handler()
         }
     }
